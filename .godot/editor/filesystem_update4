@@ -1,1 +1,5 @@
+res://esclusa.gd
 res://esclusa.tscn
+res://jugador.gd
+res://dron.gd
+res://README.md

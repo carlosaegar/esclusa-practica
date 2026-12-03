@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://yd87ql7uqoh0" path="res://esclusa.gd" id="1"]
 [ext_resource type="Script" uid="uid://bdc6mx1npky7h" path="res://jugador.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://dvfk64rnk173x" path="res://assets/sprites/goldCoin5.png" id="2_be1mv"]
+[ext_resource type="Texture2D" uid="uid://dfqn8elslq733" path="res://assets/sprites/carretilla.png" id="2_yuqv7"]
 [ext_resource type="Script" uid="uid://bf0r1i5skb57r" path="res://dron.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dvqbxwws2kehx" path="res://assets/sprites/dron.png" id="4_je8hl"]
+[ext_resource type="Texture2D" uid="uid://gehqr6e7r3hb" path="res://assets/sprites/jugador.png" id="5_6f4so"]
 
 [sub_resource type="RectangleShape2D" id="Norte"]
 size = Vector2(856, 14)
@@ -32,19 +36,22 @@ size = Vector2(20, 96)
 size = Vector2(84, 66)
 
 [sub_resource type="RectangleShape2D" id="Salida"]
-size = Vector2(115, 98)
+size = Vector2(95, 81)
 
 [sub_resource type="RectangleShape2D" id="BateriaA"]
-size = Vector2(25, 36)
+size = Vector2(18, 17)
 
 [sub_resource type="RectangleShape2D" id="BateriaB"]
-size = Vector2(25, 36)
+size = Vector2(19, 18)
 
 [sub_resource type="RectangleShape2D" id="Dron"]
-size = Vector2(28, 24)
+size = Vector2(32, 45)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yuqv7"]
+radius = 25.019993
 
 [sub_resource type="RectangleShape2D" id="Jugador"]
-size = Vector2(28, 28)
+size = Vector2(36, 41)
 
 [node name="Esclusa" type="Node2D" unique_id=1924400356]
 script = ExtResource("1")
@@ -53,11 +60,6 @@ script = ExtResource("1")
 position = Vector2(460, 308)
 color = Color(0.1, 0.16, 0.23, 1)
 polygon = PackedVector2Array(-428, -164, 428, -164, 428, 164, -428, 164)
-
-[node name="RutaDron" type="Polygon2D" parent="." unique_id=1376184906]
-position = Vector2(525, 290)
-color = Color(0.4, 0.5, 0.6, 1)
-polygon = PackedVector2Array(-1, -121, 1, -121, 1, 121, -1, 121)
 
 [node name="Norte" type="StaticBody2D" parent="." unique_id=1212983091]
 position = Vector2(460, 144)
@@ -136,6 +138,19 @@ shape = SubResource("Obstaculo")
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, -78, 11)
 
+[node name="Obstaculo2" type="StaticBody2D" parent="." unique_id=1309792356]
+position = Vector2(656, 580)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Obstaculo2" unique_id=231065339]
+position = Vector2(-505, -345)
+shape = SubResource("Obstaculo")
+
+[node name="Dibujo" type="Polygon2D" parent="Obstaculo2" unique_id=1708774364]
+position = Vector2(-505, -345)
+color = Color(0.31, 0.43, 0.55, 1)
+polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, -78, 11)
+
 [node name="Puerta" type="StaticBody2D" parent="." unique_id=633283240]
 position = Vector2(650, 300)
 collision_mask = 0
@@ -165,11 +180,14 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Salida" unique_id=497174228]
+position = Vector2(-4.5, -8.5)
 shape = SubResource("Salida")
 
 [node name="Dibujo" type="Polygon2D" parent="Salida" unique_id=429019839]
-color = Color(0.15, 0.49, 0.38, 1)
-polygon = PackedVector2Array(-57.5, -49, 57.5, -49, 57.5, 49, -57.5, 49)
+position = Vector2(-54.99999, -75.999985)
+scale = Vector2(1.0978265, 1.1470588)
+texture = ExtResource("2_yuqv7")
+polygon = PackedVector2Array(-1, 24, 89, 30, 91, 92, 3, 89)
 
 [node name="BateriaA" type="Area2D" parent="." unique_id=958769108]
 position = Vector2(190, 210)
@@ -177,11 +195,14 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="Forma" type="CollisionShape2D" parent="BateriaA" unique_id=935819607]
+position = Vector2(0, 0.5)
 shape = SubResource("BateriaA")
 
 [node name="Dibujo" type="Polygon2D" parent="BateriaA" unique_id=6133605]
-color = Color(0.99, 0.76, 0.29, 1)
-polygon = PackedVector2Array(-12.5, -18, 12.5, -18, 12.5, 18, -12.5, 18)
+position = Vector2(-16, -17)
+scale = Vector2(1, 1.0625)
+texture = ExtResource("2_be1mv")
+polygon = PackedVector2Array(8, 7.1176453, 24, 9, 24, 24, 8, 25)
 
 [node name="BateriaB" type="Area2D" parent="." unique_id=1806013795]
 position = Vector2(420, 404)
@@ -189,35 +210,52 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="Forma" type="CollisionShape2D" parent="BateriaB" unique_id=1522814948]
+position = Vector2(0.5, 0)
 shape = SubResource("BateriaB")
 
 [node name="Dibujo" type="Polygon2D" parent="BateriaB" unique_id=1038207073]
-color = Color(0.99, 0.76, 0.29, 1)
-polygon = PackedVector2Array(-12.5, -18, 12.5, -18, 12.5, 18, -12.5, 18)
+position = Vector2(-16, -16)
+scale = Vector2(1.02, 1)
+texture = ExtResource("2_be1mv")
+polygon = PackedVector2Array(6.6176453, 7, 25.245117, 7, 25.245117, 25, 6.6176453, 25)
 
 [node name="Dron" type="CharacterBody2D" parent="." unique_id=1771910073]
 position = Vector2(525, 174)
-collision_layer = 4
+collision_layer = 2
 script = ExtResource("3")
 
 [node name="Forma" type="CollisionShape2D" parent="Dron" unique_id=101584414]
+position = Vector2(0, 10.5)
 shape = SubResource("Dron")
 
 [node name="Dibujo" type="Polygon2D" parent="Dron" unique_id=980835907]
-color = Color(0.92, 0.53, 0.75, 1)
-polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
+position = Vector2(-22.000004, -19)
+scale = Vector2(1.3928572, 1.6666666)
+texture = ExtResource("4_je8hl")
+polygon = PackedVector2Array(3.5897522, 4.2000046, 28, 4.2000046, 28.717957, 30.600006, 15.794891, 30.600006, 3.5897522, 30.600006)
+
+[node name="Zona" type="Area2D" parent="Dron" unique_id=399282515]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dron/Zona" unique_id=391949259]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_yuqv7")
 
 [node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404]
-position = Vector2(105, 338)
+position = Vector2(112, 339)
 collision_layer = 2
 script = ExtResource("2")
 
 [node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=723240161]
+position = Vector2(30, 1.5)
 shape = SubResource("Jugador")
 
 [node name="Dibujo" type="Polygon2D" parent="Jugador" unique_id=1826988912]
-color = Color(0.55, 0.9, 1, 1)
-polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+position = Vector2(10, -19.000013)
+scale = Vector2(2.084066, 2.166666)
+texture = ExtResource("5_6f4so")
+polygon = PackedVector2Array(0, 0.92308044, 18.48077, 0.59999084, 18.480762, 18.600006, -0.47982788, 18.92308, 0, 11.07692)
 
 [node name="Titulo" type="Label" parent="." unique_id=1684216046]
 offset_left = 28.0
@@ -235,7 +273,7 @@ text = "Recoge las dos baterías y cruza la esclusa. Flechas para moverte, R par
 offset_left = 28.0
 offset_top = 91.0
 theme_override_font_sizes/font_size = 19
-text = "Baterías 0/2     ·     Activaciones 0"
+text = "Monedas 0/3     ·     Activaciones 0"
 
 [node name="RotuloSensor" type="Label" parent="." unique_id=613750148]
 offset_left = 487.0
@@ -244,16 +282,33 @@ theme_override_font_sizes/font_size = 16
 text = "SENSOR"
 
 [node name="RotuloSalida" type="Label" parent="." unique_id=658867733]
-offset_left = 767.0
-offset_top = 278.0
-theme_override_font_sizes/font_size = 16
-text = "SALIDA"
+offset_left = 740.0
+offset_top = 332.0
+offset_right = 804.0
+offset_bottom = 361.0
+theme_override_font_sizes/font_size = 9
+text = "INSERTA AQUI TUS MONEDAS"
 
 [node name="Estado" type="Label" parent="." unique_id=211384329]
 offset_left = 32.0
 offset_top = 487.0
 theme_override_font_sizes/font_size = 18
 text = "La puerta está cerrada."
+
+[node name="BateriaA2" type="Area2D" parent="." unique_id=742170122]
+position = Vector2(190, 210)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="BateriaA2" unique_id=1486676263]
+position = Vector2(434, -49)
+shape = SubResource("BateriaA")
+
+[node name="Dibujo" type="Polygon2D" parent="BateriaA2" unique_id=227335998]
+position = Vector2(419, -66)
+scale = Vector2(1, 1.0625)
+texture = ExtResource("2_be1mv")
+polygon = PackedVector2Array(8, 7.1176453, 24, 9, 24, 24, 8, 25)
 
 [connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
 [connection signal="body_entered" from="Salida" to="." method="_on_salida_body_entered"]
